@@ -1,0 +1,4 @@
+apiVersion: v2
+name: zt-aicshs
+version: 0.1.0
+description: Zero-Trust Autonomous AI Cloud with Self-Healing Cognitive Security

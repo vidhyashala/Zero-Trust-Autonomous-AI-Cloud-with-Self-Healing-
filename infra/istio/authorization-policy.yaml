@@ -1,0 +1,13 @@
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: zt-aicshs-continuous-trust
+  namespace: zt-aicshs
+spec:
+  action: CUSTOM
+  provider:
+    name: zt-aicshs-qzte
+  rules:
+    - to:
+        - operation:
+            ports: ["8080"]
