@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: zt-aicshs-swarm-defender
+  namespace: zt-aicshs
+spec:
+  selector:
+    matchLabels:
+      app: zt-aicshs-swarm-defender
+  template:
+    metadata:
+      labels:
+        app: zt-aicshs-swarm-defender
+    spec:
+      serviceAccountName: zt-aicshs-swarm-defender
+      hostPID: false
+      containers:
+        - name: defender
+          image: ghcr.io/example/zt-aicshs-go-defender:0.1.0
+          args: ["--scope", "node"]
+          ports:
+            - containerPort: 9090
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: zt-aicshs-swarm-defender
+  namespace: zt-aicshs

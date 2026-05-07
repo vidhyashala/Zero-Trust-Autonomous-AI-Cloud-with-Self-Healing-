@@ -1,0 +1,6 @@
+- rule: ZT_AICSHS_Unexpected_Service_Cell_Shell
+  desc: Detect shell activity in immune-cell microservice containers
+  condition: spawned_process and container and proc.name in (bash, sh, zsh)
+  output: "Unexpected shell in service-cell container (container=%container.name proc=%proc.name)"
+  priority: WARNING
+  tags: [zt-aicshs, runtime, cdis]
